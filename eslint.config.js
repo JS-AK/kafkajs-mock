@@ -1,4 +1,5 @@
-import { defineConfig } from "eslint/config";
+import { defineConfig, globalIgnores } from "eslint/config";
+import { fixupPluginRules } from "@eslint/compat";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
@@ -7,16 +8,17 @@ import sortExports from "eslint-plugin-sort-exports";
 import stylisticTs from "@stylistic/eslint-plugin-ts";
 
 export default defineConfig([
+	globalIgnores(["build/**", "dist/**"]),
 	...tseslint.configs.recommended,
 	{
 		files: ["**/*.{js,mjs,cjs,ts}"],
-		ignores: ["build/**", "dist/**", "node_modules/**"],
 		languageOptions: {
 			globals: globals.node,
 		},
 		plugins: {
 			"@sort-destructure-keys": sortDestructureKeys,
-			"@sort-exports": sortExports,
+			// sort-exports@0.9.1 (latest) still calls context.getSourceCode(), removed in ESLint 10
+			"@sort-exports": fixupPluginRules(sortExports),
 			"@stylistic/ts": stylisticTs,
 		},
 		rules: {
