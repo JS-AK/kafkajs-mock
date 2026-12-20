@@ -12,11 +12,14 @@ jobs:
       - name: Check out repository code
         uses: actions/checkout@v4
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install pnpm, Node.js and dependencies
+        uses: pnpm/setup@v3
+        with:
+          runtime: node@24
+          cache: true
 
       - name: Run ESLint
-        run: npm run lint
+        run: pnpm lint
 
       - name: Run Tests
-        run: npm test
+        run: pnpm test

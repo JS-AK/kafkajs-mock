@@ -217,19 +217,19 @@ await consumer.run({
 
 ```bash
 # Run all tests
-npm test
+pnpm test
 
 # Run only unit tests
-npm run test:unit
+pnpm test:unit
 
 # Run only integration tests
-npm run test:integration
+pnpm test:integration
 
 # Run tests in watch mode
-npm run test:watch
+pnpm test:watch
 
 # Run tests with coverage
-npm run test:coverage
+pnpm test:coverage
 ```
 
 ### Test structure
